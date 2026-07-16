@@ -1,0 +1,37 @@
+crawler:
+  base_url: "https://www.nrsc.gov.in"
+  allowed_domains:
+    - "www.nrsc.gov.in"
+    - "nrsc.gov.in"
+  start_urls:
+    - "https://www.nrsc.gov.in/nrscnew/"
+    - "https://www.nrsc.gov.in/"
+    - "https://www.nrsc.gov.in/nrscnew/User_Panel/nrsc_intro.php"
+  max_pages: null
+  
+storage:
+  output_dir: "nrsc_raw_data_restricted"
+  pdf_dir: "pdfs"
+  parquet_dir: "parquet_data"
+
+browser:
+  page_load_timeout: 60
+  scroll_pause_time: 0.3
+  headless: false
+
+# LM Studio settings for RAG pipeline // https://lmstudio.ai/models/nvidia/nemotron-3-nano-4b
+rag:
+  # LM Studio OpenAI-compatible server. On Windows+WSL2, `localhost` here will be
+  # automatically rewritten to the Windows host gateway IP at runtime.
+  llm_base_url: "http://localhost:1234/v1"
+  llm_model: "nvidia/nemotron-3-nano-4b"
+  llm_temperature: 0.1
+  embedding_provider: "huggingface"
+  embedding_model_name: "ibm-granite/granite-embedding-311m-multilingual-r2"
+  vector_store_parquet_path: "nrsc_raw_data_restricted/parquet_data/embeddings.parquet"
+  chunk_size: 2000
+  chunk_overlap: 400
+  child_chunk_size: 500
+  child_chunk_overlap: 100
+  ocr_mode: "auto"
+  search_top_k: 5
